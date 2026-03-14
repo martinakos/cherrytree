@@ -131,7 +131,6 @@ private:
     Gtk::TreeModel::iterator _node_add_with_data(Gtk::TreeModel::iterator curr_iter,
                                       CtNodeData& nodeData,
                                       const bool add_as_child,
-                                      std::shared_ptr<CtNodeState> node_state,
                                       bool select_new = true);
 
 public:
