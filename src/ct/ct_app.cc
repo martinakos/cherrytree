@@ -114,10 +114,10 @@ void present_main_window(Gtk::Window* pWindow)
 
 #if GTKMM_MAJOR_VERSION >= 4
 CtApp::CtApp(const Glib::ustring application_id_postfix, Gio::Application::Flags flags)
- : Gtk::Application{Glib::ustring{"net.giuspen.cherrytree"} + application_id_postfix, Gio::Application::Flags::HANDLES_OPEN | Gio::Application::Flags::HANDLES_COMMAND_LINE | flags}
+ : Gtk::Application{Glib::ustring{"net.giuspen.cherrytree_docmodel"} + application_id_postfix, Gio::Application::Flags::HANDLES_OPEN | Gio::Application::Flags::HANDLES_COMMAND_LINE | flags}
 #else
 CtApp::CtApp(const Glib::ustring application_id_postfix, Gio::ApplicationFlags flags)
- : Gtk::Application{Glib::ustring{"net.giuspen.cherrytree"} + application_id_postfix, Gio::APPLICATION_HANDLES_OPEN | Gio::APPLICATION_HANDLES_COMMAND_LINE | flags}
+ : Gtk::Application{Glib::ustring{"net.giuspen.cherrytree_docmodel"} + application_id_postfix, Gio::APPLICATION_HANDLES_OPEN | Gio::APPLICATION_HANDLES_COMMAND_LINE | flags}
 #endif
  , _pCtConfig{CtConfig::GetCtConfig()}
 {
