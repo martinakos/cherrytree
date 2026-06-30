@@ -50,6 +50,7 @@ struct CtNodeData
     bool           isStrikethrough{false};
     bool           excludeMeFromSearch{false};
     bool           excludeChildrenFromSearch{false};
+    bool           lineWrap{false};
     std::string    foregroundRgb24;
     gint64         tsCreation{0};
     gint64         tsLastSave{0};
@@ -63,7 +64,7 @@ struct CtTreeModelColumns : public Gtk::TreeModelColumnRecord
     CtTreeModelColumns() {
         add(rColPixbuf); add(colNodeName); add(rColTextBuffer); add(colNodeUniqueId); add(colSharedNodesMasterId);
         add(colSyntaxHighlighting); add(colNodeSequence); add(colNodeTags); add(colNodeIsReadOnly);
-        add(colNodeIsExcludedFromSearch); add(colNodeChildrenAreExcludedFromSearch);
+        add(colNodeIsExcludedFromSearch); add(colNodeChildrenAreExcludedFromSearch); add(colNodeLineWrap);
         add(rColPixbufAux); add(colCustomIconId); add(colWeight); add(colForeground);
         add(colStyle); add(colUnderline); add(colStrikethrough);
         add(colTsCreation); add(colTsLastSave); add(colAnchoredWidgets); add(colDrawingCanvases);
@@ -79,6 +80,7 @@ struct CtTreeModelColumns : public Gtk::TreeModelColumnRecord
     Gtk::TreeModelColumn<bool>                         colNodeIsReadOnly;
     Gtk::TreeModelColumn<bool>                         colNodeIsExcludedFromSearch;
     Gtk::TreeModelColumn<bool>                         colNodeChildrenAreExcludedFromSearch;
+    Gtk::TreeModelColumn<bool>                         colNodeLineWrap;
     Gtk::TreeModelColumn<Glib::RefPtr<Gdk::Pixbuf>>    rColPixbufAux;
     Gtk::TreeModelColumn<guint16>                      colCustomIconId;
     Gtk::TreeModelColumn<int>                          colWeight;
@@ -107,6 +109,8 @@ public:
     void          set_node_is_excluded_from_search(const bool val);
     bool          get_node_children_are_excluded_from_search() const;
     void          set_node_children_are_excluded_from_search(const bool val);
+    bool          get_node_line_wrap() const;
+    void          set_node_line_wrap(const bool val);
     bool          get_node_is_bold() const;
     bool          get_node_is_italic() const;
     bool          get_node_is_underline() const;
