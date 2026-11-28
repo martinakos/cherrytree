@@ -780,7 +780,15 @@ void CtClipboard::_selection_to_clipboard(Glib::RefPtr<Gtk::TextBuffer> text_buf
             targets_vector = {CtConst::TARGET_CTD_PLAIN_TEXT, CtConst::TARGET_CTD_RICH_TEXT, CtConst::TARGETS_HTML[0], CtConst::TARGETS_HTML[1]};
             if (pixbuf_target) {
                 clip_data->pix_buf = pixbuf_target->get_zoom_base_pixbuf();
-                targets_vector.push_back(CtConst::TARGETS_IMAGES[0]);
+                if (CtAnchWidgType::ImagePng == pixbuf_target->get_type()) {
+                    // a picture alone: the picture, as a screenshot is offered, so that web pages
+                    // take it rather than the HTML or the empty text; CherryTree pastes its own
+                    // format, which keeps the size, alignment and link
+                    targets_vector = {CtConst::TARGET_CTD_RICH_TEXT, CtConst::TARGETS_IMAGES[0]};
+                }
+                else {
+                    targets_vector.push_back(CtConst::TARGETS_IMAGES[0]);
+                }
             }
         }
         else {
