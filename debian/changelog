@@ -1,3 +1,28 @@
+cherrytree-docmodel (1.7.3+docmodel22-1) plucky; urgency=low
+
+  * Timeline: the actions done in a row on one node are one entry, its
+    actions folded under it; an action on another node starts a new
+    entry, so the list reads as the history of the nodes worked in
+    - a click on an entry opens its node and unfolds or folds it; a
+      click on an action replays it
+    - one entry is unfolded at a time, the newest when it is added
+    - node names are bold; the node path shows as a tooltip
+  * Timeline: entries keep the node's name, so a deleted node shows its
+    name with "(deleted)" (saved in the timeline file; older files are
+    updated when opened)
+  * Preferences > Timeline > Display:
+    - Show Node Icons (off by default)
+    - Show Visited Nodes (off by default): opening a node adds an entry
+      "Visited", so the timeline can be used to go back to nodes
+  * Copying a single picture puts only the image and CherryTree rich
+    text on the clipboard: pasting it into a web page, such as a Facebook
+    message, now works; pasting into CherryTree keeps its size,
+    alignment and link
+  * Tests: timeline grouping, folding, clicks, visits, deleted node
+    names, timeline files without the new columns, image copy targets
+
+ -- Giuseppe Penone <giuspen@gmail.com>  Sat, 28 Nov 2026 13:26:24 +0000
+
 cherrytree-docmodel (1.7.3+docmodel21-1) plucky; urgency=low
 
   * AI agents can work on the open document through MCP: Tools >
