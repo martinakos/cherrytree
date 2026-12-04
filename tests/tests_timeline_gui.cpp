@@ -3010,9 +3010,15 @@ void TestTimelineClickDuringSetupApp::on_activate()
     panel->clear();
     f_make_bold(2);
     f_make_bold(5);
-    // newest on top: action 0 is on node 5, action 1 on node 2
-    ASSERT_EQ(panel->get_all_entries().size(), 2u);
-    ASSERT_EQ(panel->get_all_entries().at(1).nodeId, 2);
+    // newest on top: action 0 is on node 5, action 1 on node 2; each entry lists its
+    // actions and then the visit that started it
+    const auto entries = panel->get_all_entries();
+    ASSERT_EQ(entries.size(), 4u);
+    EXPECT_EQ(entries.at(0).nodeId, 5);
+    EXPECT_EQ(entries.at(1).actionType, CtTimelinePanel::VISIT_ACTION_TYPE);
+    ASSERT_EQ(entries.at(2).nodeId, 2);
+    EXPECT_NE(entries.at(2).actionType, CtTimelinePanel::VISIT_ACTION_TYPE);
+    EXPECT_EQ(entries.at(3).actionType, CtTimelinePanel::VISIT_ACTION_TYPE);
     CtTreeIter iter2 = treeStore.get_node_from_node_id(2);
     const Glib::ustring text2 = iter2.get_node_text_buffer()->get_text();
 
