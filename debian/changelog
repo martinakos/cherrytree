@@ -1,3 +1,30 @@
+cherrytree-docmodel (1.7.4+docmodel23-1) plucky; urgency=low
+
+  * Rebase docmodel branch on upstream v1.7.4, bringing in:
+    - fixed malformed archive handling in bundled 7-Zip decoders
+      (CVE-2017-17969, CVE-2023-31102)
+    - fixed latex injection vulnerabilities, arbitrary file read surviving
+      the 1.7.0 fix (follow-up to #2846, CVE-2026-138299)
+    - prevent crash on open from malformed XML attributes (CVE-2026-138300)
+    - prevent local file read in HTML paste/import image fetch
+    - fixed start on system tray docking no longer working (#2957)
+    - fixed colour picker no longer working in node properties dialog
+    - fixed numbered list renumbering after indentation (#2955)
+    - fixed pasting images from hotlink-protected pages (#2958)
+    - added CLI node selection by ID and duplication (#2943)
+    - italic, underline and strikethrough for tree node names (#2938)
+  * Node italic, underline and strikethrough are part of the document
+    model, so undo and redo of node properties keep them
+  * CLI node duplication goes through the document model and can be
+    undone in an open window
+  * Insert > Insert Emoji: opens the emoji chooser at the cursor, the same
+    as Ctrl+.; the emoji is its own undo step
+  * Tests: GUI tests run under xvfb-run when it is installed, so their
+    windows stay off the screen; tests for emoji insertion; timeline test
+    updated for visited entries; upstream fix of the CLI duplication test
+
+ -- Giuseppe Penone <giuspen@gmail.com>  Fri, 04 Dec 2026 21:45:00 +0000
+
 cherrytree-docmodel (1.7.3+docmodel22-1) plucky; urgency=low
 
   * Timeline: the actions done in a row on one node are one entry, its
