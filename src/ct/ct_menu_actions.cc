@@ -139,6 +139,8 @@ void CtMenu::init_actions(CtActions* pActions)
             _("Insert Timestamp"), sigc::mem_fun(*pActions, &CtActions::timestamp_insert)});
         _actions.push_back(CtMenuAction{editor_cat, "insert_special_char", "ct_insert", _("Insert _Special Character..."), None,
             _("Insert a Special Character"), sigc::mem_fun(*pActions, &CtActions::special_char_insert)});
+        _actions.push_back(CtMenuAction{editor_cat, "insert_emoji", "ct_smile", _("Insert _Emoji..."), None,
+            _("Insert an Emoji"), sigc::mem_fun(*pActions, &CtActions::emoji_insert)});
         _actions.push_back(CtMenuAction{editor_cat, "insert_horiz_rule", "ct_horiz_rule", _("Insert _Horizontal Rule"), KB_CONTROL+"r",
             _("Insert Horizontal Rule"), sigc::mem_fun(*pActions, &CtActions::horizontal_rule_insert)});
         _actions.push_back(CtMenuAction{editor_cat, "insert_horiz_line", "ct_horiz_rule", _("Insert Horizontal _Line"), None,

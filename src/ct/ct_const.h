@@ -309,7 +309,7 @@ const inline static gchar* MENUBAR_EDIT_DEFAULT {
 };
 const inline static gchar* MENUBAR_INSERT_DEFAULT {
     "handle_image,handle_table,handle_codebox,handle_latex,handle_embfile,"
-    "handle_link,handle_anchor,insert_toc,insert_timestamp,insert_special_char,"
+    "handle_link,handle_anchor,insert_toc,insert_timestamp,insert_special_char,insert_emoji,"
     "insert_horiz_rule,insert_horiz_line,"
     "{ListSubMenu,handle_bull_list,handle_num_list,handle_todo_list,},"
     "new_drawing_canvas"

@@ -803,6 +803,28 @@ void CtActions::timestamp_insert()
     proof.text_view->get_buffer()->insert_at_cursor(timestamp);
 }
 
+void CtActions::emoji_insert()
+{
+    if (not _is_curr_node_not_read_only_or_error()) return;
+
+    text_view_n_buffer_codebox_proof proof = _get_text_view_n_buffer_codebox_proof();
+    if (not proof.text_view or not proof.text_view->get_buffer()) return;
+
+    // a fresh text edit session records the emoji, inserted later when it is picked,
+    // as its own undo step
+    auto pBridge = _pCtMainWin->get_command_bridge();
+    if (pBridge && pBridge->isActive()) {
+        pBridge->endTextEditSession();
+        pBridge->beginTextEditSession(_pCtMainWin->curr_tree_iter().get_node_id());
+    }
+
+    // open GTK's emoji chooser at the cursor, the same one as Ctrl+. in the text view;
+    // the chosen emoji is inserted like typed text
+    Gtk::TextView& textView = proof.text_view->mm();
+    textView.grab_focus();
+    g_signal_emit_by_name(textView.gobj(), "insert-emoji");
+}
+
 void CtActions::special_char_insert()
 {
     if (not _is_curr_node_not_read_only_or_error()) return;

@@ -440,6 +440,7 @@ public:
     void toc_insert();
     void timestamp_insert();
     void special_char_insert();
+    void emoji_insert();
     void horizontal_rule_insert();
     void horiz_line_insert();
     void text_selection_lower_case();

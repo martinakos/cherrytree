@@ -903,6 +903,20 @@ void CtConfig::_populate_data_from_keyfile()
     _populate_string_from_keyfile("menubar_file_ui_list", &menubarFileUiList);
     _populate_string_from_keyfile("menubar_edit_ui_list", &menubarEditUiList);
     _populate_string_from_keyfile("menubar_insert_ui_list", &menubarInsertUiList);
+    if (menubarInsertUiList.find("insert_emoji") == std::string::npos) {
+        // migrate saved insert menu: add insert_emoji after insert_special_char
+        const std::string after{"insert_special_char,"};
+        const auto pos = menubarInsertUiList.find(after);
+        if (pos != std::string::npos) {
+            menubarInsertUiList.insert(pos + after.size(), "insert_emoji,");
+        }
+        else {
+            if (not menubarInsertUiList.empty() and menubarInsertUiList.back() != ',') {
+                menubarInsertUiList += ",";
+            }
+            menubarInsertUiList += "insert_emoji";
+        }
+    }
     _populate_string_from_keyfile("menubar_format_ui_list", &menubarFormatUiList);
     _populate_string_from_keyfile("menubar_tools_ui_list", &menubarToolsUiList);
     if (menubarToolsUiList.find("ocr_all_images") == std::string::npos) {

@@ -10036,3 +10036,70 @@ TEST(CommandGuiSimulationTests, RichCellClipboardTests)
     ASSERT_EQ(0, ret_val);
     flush_gtk_events();
 }
+
+// Insert > Insert Emoji opens GTK's emoji chooser on the text view; the picked emoji
+// is inserted like typed text and can be undone.
+class TestEmojiInsertApp : public CtApp {
+public:
+    TestEmojiInsertApp() : CtApp{"_test_gui_emoji_insert", Gio::APPLICATION_NON_UNIQUE} { _no_gui = true; }
+private:
+    void on_activate() final;
+};
+
+void TestEmojiInsertApp::on_activate()
+{
+    _on_startup();
+    auto _quitGuard = scope_guard([this](void*) { quit(); });
+    CtMainWin* pWin = _create_window(true/*start_hidden*/);
+    const fs::path test_file = fs::path(UT::unitTestsDataDir) / "test_документ.ctb";
+    ASSERT_TRUE(pWin->file_open(test_file, ""/*node*/, ""/*anchor*/, UT::testPassword));
+    // shown, so that the chooser popover can open
+    pWin->show_all();
+    GuiEventSimulator::process_pending_events();
+
+    auto pBridge  = pWin->get_command_bridge();
+    auto pActions = pWin->get_ct_actions();
+    auto [buffer, nodeId, docModel] = prepareFormatTestNode(pWin);
+    buffer->place_cursor(buffer->end());
+    GuiEventSimulator::process_pending_events();
+
+    pActions->emoji_insert();
+    GuiEventSimulator::process_pending_events();
+
+    Gtk::TextView& textView = pWin->get_text_view().mm();
+    auto pChooser = static_cast<GtkWidget*>(g_object_get_data(G_OBJECT(textView.gobj()), "gtk-emoji-chooser"));
+    ASSERT_NE(pChooser, nullptr) << "the emoji chooser should open on the text view";
+    EXPECT_TRUE(gtk_widget_get_visible(pChooser));
+
+    // as when the user clicks an emoji in the chooser
+    g_signal_emit_by_name(pChooser, "emoji-picked", "😀");
+    GuiEventSimulator::process_pending_events();
+    pBridge->endTextEditSession();
+    GuiEventSimulator::process_pending_events();
+    EXPECT_EQ(buffer->get_text(), Glib::ustring{"hello😀"});
+
+    // undo rebuilds the buffer from the document model, so this also checks the model
+    pActions->requested_step_back();
+    GuiEventSimulator::process_pending_events();
+    EXPECT_EQ(pWin->curr_buffer()->get_text(), Glib::ustring{"hello"});
+    pActions->requested_step_ahead();
+    GuiEventSimulator::process_pending_events();
+    EXPECT_EQ(pWin->curr_buffer()->get_text(), Glib::ustring{"hello😀"});
+
+    while (pBridge->canUndo()) pActions->requested_step_back();
+    GuiEventSimulator::process_pending_events();
+    pWin->force_exit() = true;
+    remove_window(*pWin);
+}
+
+TEST(CommandGuiSimulationTests, EmojiInsert)
+{
+    g_log_set_handler("Gtk", G_LOG_LEVEL_WARNING, +[](const gchar*, GLogLevelFlags, const gchar*, gpointer){}, nullptr);
+    TestEmojiInsertApp app;
+    const std::vector<std::string> vecArgs{"cherrytree"};
+    gchar** pp_args = CtStrUtil::vector_to_array(vecArgs);
+    const int ret_val = app.run(vecArgs.size(), pp_args);
+    g_strfreev(pp_args);
+    ASSERT_EQ(0, ret_val);
+    flush_gtk_events();
+}
