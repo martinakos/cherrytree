@@ -105,6 +105,9 @@ CtNodeProps CtNodeModel::captureProps() const
     p.tags                    = _tags;
     p.isReadOnly               = _isReadOnly;
     p.isBold                  = _isBold;
+    p.isItalic                = _isItalic;
+    p.isUnderline             = _isUnderline;
+    p.isStrikethrough         = _isStrikethrough;
     p.customIconId             = _customIconId;
     p.foregroundRgb24          = _foregroundRgb24;
     p.excludeMeFromSearch      = _excludeMeFromSearch;
@@ -124,6 +127,9 @@ void CtNodeModel::applyProps(const CtNodeProps& p)
     _tags                    = p.tags;
     _isReadOnly               = p.isReadOnly;
     _isBold                  = p.isBold;
+    _isItalic                = p.isItalic;
+    _isUnderline             = p.isUnderline;
+    _isStrikethrough         = p.isStrikethrough;
     _customIconId             = p.customIconId;
     _foregroundRgb24          = p.foregroundRgb24;
     _excludeMeFromSearch      = p.excludeMeFromSearch;

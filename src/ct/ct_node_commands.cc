@@ -36,6 +36,9 @@ CtNodeProps nodePropsFromIter(const CtTreeIter& iter)
     p.tags                    = iter.get_node_tags();
     p.isReadOnly               = iter.get_node_read_only();
     p.isBold                  = iter.get_node_is_bold();
+    p.isItalic                = iter.get_node_is_italic();
+    p.isUnderline             = iter.get_node_is_underline();
+    p.isStrikethrough         = iter.get_node_is_strikethrough();
     p.customIconId             = iter.get_node_custom_icon_id();
     p.foregroundRgb24          = iter.get_node_foreground();
     p.excludeMeFromSearch      = iter.get_node_is_excluded_from_search();
@@ -56,6 +59,9 @@ CtNodeProps nodePropsFromData(const CtNodeData& d)
     p.tags                    = d.tags;
     p.isReadOnly               = d.isReadOnly;
     p.isBold                  = d.isBold;
+    p.isItalic                = d.isItalic;
+    p.isUnderline             = d.isUnderline;
+    p.isStrikethrough         = d.isStrikethrough;
     p.customIconId             = d.customIconId;
     p.foregroundRgb24          = d.foregroundRgb24;
     p.excludeMeFromSearch      = d.excludeMeFromSearch;
@@ -78,6 +84,9 @@ void nodeDataFromModel(const CtNodeModel& node, CtNodeData& d)
     d.tags                = node.getTags();
     d.isReadOnly          = node.isReadOnly();
     d.isBold              = node.isBold();
+    d.isItalic            = node.isItalic();
+    d.isUnderline         = node.isUnderline();
+    d.isStrikethrough     = node.isStrikethrough();
     d.customIconId        = node.getCustomIconId();
     d.foregroundRgb24     = node.getForegroundRgb24();
     d.excludeMeFromSearch       = node.isExcludedFromSearch();

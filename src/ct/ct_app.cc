@@ -475,7 +475,7 @@ int CtApp::on_command_line(const Glib::RefPtr<Gio::ApplicationCommandLine>& comm
                     }
                 }
                 win->update_window_save_not_needed();
-                win->get_state_machine().update_state();
+                // Command pattern handles state tracking automatically
                 status = 0;
             }
         }

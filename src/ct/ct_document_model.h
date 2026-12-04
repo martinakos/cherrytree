@@ -41,6 +41,9 @@ struct CtNodeProps {
     Glib::ustring tags;
     bool isReadOnly{false};
     bool isBold{false};
+    bool isItalic{false};
+    bool isUnderline{false};
+    bool isStrikethrough{false};
     guint32 customIconId{0};
     std::string foregroundRgb24;
     bool excludeMeFromSearch{false};
@@ -94,6 +97,15 @@ public:
 
     bool isBold() const { return _isBold; }
     void setBold(bool bold) { _isBold = bold; }
+
+    bool isItalic() const { return _isItalic; }
+    void setItalic(bool italic) { _isItalic = italic; }
+
+    bool isUnderline() const { return _isUnderline; }
+    void setUnderline(bool underline) { _isUnderline = underline; }
+
+    bool isStrikethrough() const { return _isStrikethrough; }
+    void setStrikethrough(bool strikethrough) { _isStrikethrough = strikethrough; }
 
     guint32 getCustomIconId() const { return _customIconId; }
     void setCustomIconId(guint32 iconId) { _customIconId = iconId; }
@@ -166,6 +178,9 @@ private:
     bool _isReadOnly{false};
     guint32 _customIconId{0};
     bool _isBold{false};
+    bool _isItalic{false};
+    bool _isUnderline{false};
+    bool _isStrikethrough{false};
     bool _excludeMeFromSearch{false};
     bool _excludeChildrenFromSearch{false};
     bool _lineWrap{false};

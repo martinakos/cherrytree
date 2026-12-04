@@ -2117,6 +2117,9 @@ void CtCommandBridge::registerNewNode(gint64 nodeId, gint64 parentId)
     nodeModel->setTags(treeIter.get_node_tags());
     nodeModel->setReadOnly(treeIter.get_node_read_only());
     nodeModel->setBold(treeIter.get_node_is_bold());
+    nodeModel->setItalic(treeIter.get_node_is_italic());
+    nodeModel->setUnderline(treeIter.get_node_is_underline());
+    nodeModel->setStrikethrough(treeIter.get_node_is_strikethrough());
     nodeModel->setCustomIconId(treeIter.get_node_custom_icon_id());
     nodeModel->setForegroundRgb24(treeIter.get_node_foreground());
     nodeModel->setExcludedFromSearch(treeIter.get_node_is_excluded_from_search());
@@ -2902,6 +2905,9 @@ void CtCommandBridge::BridgeObserver::onTreeStructureChanged()
         d.tags                = node->getTags();
         d.isReadOnly          = node->isReadOnly();
         d.isBold              = node->isBold();
+        d.isItalic            = node->isItalic();
+        d.isUnderline         = node->isUnderline();
+        d.isStrikethrough     = node->isStrikethrough();
         d.customIconId        = node->getCustomIconId();
         d.foregroundRgb24     = node->getForegroundRgb24();
         d.excludeMeFromSearch       = node->isExcludedFromSearch();
@@ -2976,6 +2982,11 @@ void CtCommandBridge::BridgeObserver::onNodePropertiesChanged(
     gtkIter->set_value(cols.colForeground, newProps.foregroundRgb24);
     gtkIter->set_value(cols.colWeight,
         CtTreeIter::get_pango_weight_from_is_bold(newProps.isBold));
+    gtkIter->set_value(cols.colStyle,
+        newProps.isItalic ? Pango::Style::STYLE_ITALIC : Pango::Style::STYLE_NORMAL);
+    gtkIter->set_value(cols.colUnderline,
+        newProps.isUnderline ? Pango::Underline::UNDERLINE_SINGLE : Pango::Underline::UNDERLINE_NONE);
+    gtkIter->set_value(cols.colStrikethrough, newProps.isStrikethrough);
     gtkIter->set_value(cols.colTsCreation, newProps.tsCreation);
     gtkIter->set_value(cols.colTsLastSave, newProps.tsLastSave);
 

@@ -119,11 +119,19 @@ if(AUTO_RUN_TESTING)
     COMMAND ${CMAKE_BINARY_DIR}/run_tests_no_x
   )
   if(NOT DEFINED ENV{FLATPAK_BUILDER_BUILDDIR})
+    # Run the GUI tests on a virtual X display when xvfb-run is available,
+    # so their windows do not open on the user's screen.
+    find_program(XVFB_RUN_EXECUTABLE xvfb-run)
+    if(XVFB_RUN_EXECUTABLE)
+      set(GUI_TESTS_LAUNCHER ${XVFB_RUN_EXECUTABLE} -a)
+    else()
+      set(GUI_TESTS_LAUNCHER "")
+    endif()
     add_custom_command(TARGET run_tests_with_x_1 POST_BUILD
-      COMMAND ${CMAKE_BINARY_DIR}/run_tests_with_x_1
+      COMMAND ${GUI_TESTS_LAUNCHER} ${CMAKE_BINARY_DIR}/run_tests_with_x_1
     )
     add_custom_command(TARGET run_tests_with_x_2 POST_BUILD
-      COMMAND ${CMAKE_BINARY_DIR}/run_tests_with_x_2
+      COMMAND ${GUI_TESTS_LAUNCHER} ${CMAKE_BINARY_DIR}/run_tests_with_x_2
     )
   endif()
 endif()
@@ -140,7 +148,7 @@ if(UNIX AND NOT APPLE)
     add_test(NAME cli_node_duplicate
       COMMAND "${CHERRYTREE_PYTHON3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/test_cli_node_duplicate.py"
         "${DBUS_RUN_SESSION_EXECUTABLE}"
-        "$<TARGET_FILE:cherrytree>"
+        "$<TARGET_FILE:cherrytree-docmodel>"
         "${CMAKE_CURRENT_SOURCE_DIR}/data_данные/test_документ.ctb"
     )
     set_tests_properties(cli_node_duplicate PROPERTIES TIMEOUT 90)
